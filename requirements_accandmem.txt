@@ -1,5 +1,4 @@
 esp_ppq
 numpy
-pandas
 torch
 torchvision

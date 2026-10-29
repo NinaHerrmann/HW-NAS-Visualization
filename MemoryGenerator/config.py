@@ -1,6 +1,6 @@
 import argparse
-import pandas as pd
 
+import csv
 TARGET = "esp32s3"
 DATA_ROOTS = {"cifar10": "cifar10", "ImageNet16-120": "ImageNet16"}
 METHODS = ("fp32", "int8", "mixed", "autoquant")
@@ -23,5 +23,6 @@ def parse_args():
     p.add_argument("--eval-bs", type=int, default=256)
     p.add_argument("--threads", type=int, default=0, help="torch threads (0 = default)")
     args = p.parse_args()
-    args.indices = pd.read_csv(args.file, header=None)[0].astype(int).tolist()
+    with open(args.file) as f:
+        args.indices = [int(row[0]) for row in csv.reader(f) if row and row[0].strip()]
     return args

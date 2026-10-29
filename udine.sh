@@ -12,7 +12,7 @@ dssmemory="/mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator"
 cd $codehome
 # source /home/nherrmann/.espressif/tools/activate_idf_v6.1.sh
 # check if we can install the additional reuqirements...
-# pip install -r ./requirements_accandmem.txt
+pip install -r ./requirements_accandmem.txt
 log_path="$codedocs/log"
 mkdir -p "$log_path"
 

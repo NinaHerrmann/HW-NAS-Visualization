@@ -5,8 +5,8 @@ chunk="${chunk_file##*_}"     # remove everything up to last _
 chunk="${chunk%.csv}" 
 #echo "$chunk_file" | sed -E 's/.*_([0-9]+)\.txt/\1/'
 #chunk="$chunk_file" | sed -E 's/.*_([0-9]+)\.txt/\1/'
-echo ${chunk}
-echo ${chunk_file}
+#echo ${chunk}
+#echo ${chunk_file}
 cd "/home/nherrmann/MemoryGenerator"
 # Ensure output directory exists
 
@@ -14,11 +14,12 @@ chunk_file="${1}"
 model_dir="${2}"
 result_dir="${3}"
 weight_path=/mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/weights/NAS-Bench-201-v1_1-096897
-cd ~/MemoryGenerator/ || exit
+data_path="/mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/data"
+cd ~/MemoryGenerator/MemoryGenerator || exit
 # Ensure output directory exists
-python3 AccuracyAndModelGenerator.py --file "${chunk_file}" --modelpath "${model_dir}" --resultpath "${result_dir}" --weightpath "${weight_path}"
+python3 run.py --file "${chunk_file}" --modelpath "${model_dir}" --resultpath "${result_dir}" --weightpath "${weight_path}" --datapath "${data_path}" --calib-bs 128 --eval-bs 256
 
-
+cd ..
 # Check if the file exists and is not empty
 if [ -s "$chunk_file" ]; then
   while read -r idx; do

@@ -27,7 +27,7 @@ def make_fast_autoquant_setting(run_dir):
     })
     s.strategy_space, s.param_space = strat, params
     s.top_strategy, s.early_stop_patience = 2, 1
-    s.score_direction, s.resume = "maximize", True
+    s.score_direction, s.resume = "maximize", False
     return s
 
 

@@ -16,13 +16,13 @@ fi
 
 for f in /mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/models/espdl/model${1}_*.espdl; do
     [ -e "$f" ] || continue
-    echo "File: $f"
+    #echo "File: $f"
     # capture the two numeric parts (model index and the trailing number)
     if [[ $f =~ model([0-9]+)_([0-9]+)\.espdl$ ]]; then
         idx="${BASH_REMATCH[1]}"
         seed="${BASH_REMATCH[2]}"  # the number after the underscore
-        echo "First number (idx): $idx"
-        echo "Second number (seed): $seed"
+        #echo "First number (idx): $idx"
+        #echo "Second number (seed): $seed"
     else
         echo "No numeric suffix found in $f"
     fi
@@ -30,7 +30,7 @@ for f in /mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/models/espdl/model$
 
     espmodelpath="${2}/espdl/model${idx}_${seed}.espdl"
     dest="${PROGRAM_PATH}/model.espdl"
-    echo "Copying $espmodelpath -> $dest"
+    #echo "Copying $espmodelpath -> $dest"
     rm -f "$dest"
     cp -f "$espmodelpath" "$dest"
     # shellcheck disable=SC2164
