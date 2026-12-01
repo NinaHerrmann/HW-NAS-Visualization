@@ -1,12 +1,12 @@
 #!/bin/bash
 
-TMPDIR="./tmp"
+TMPDIR="/mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/tmp"
 EXAMPLE="espressif/esp-dl=3.3.14:how_to_run_model"
 echo "Arg1: $1"
 echo "Arg2: $2"
-PROJECT_DIR="$TMPDIR/how_to_run_model${2}"
+PROJECT_DIR="$TMPDIR/how_to_run_model${1}"
 mkdir -p ${PROJECT_DIR}
-PROGRAM_PATH="$TMPDIR/how_to_run_model${2}/main/models/s3"
+PROGRAM_PATH="$TMPDIR/how_to_run_model${1}/main/models/s3"
 
 if [ ! -d "$PROJECT_DIR" ]; then
     # idf.py create-project-from-example "$EXAMPLE" ${PROJECT_DIR}
@@ -26,9 +26,9 @@ for f in /mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/models/espdl/model$
     else
         echo "No numeric suffix found in $f"
     fi
-    echo "Processing: ${3}/espdl/model${idx}_${seed}.espdl"
+    echo "Processing: ${2}/espdl/model${idx}_${seed}.espdl"
 
-    espmodelpath="${3}/espdl/model${idx}_${seed}.espdl"
+    espmodelpath="${2}/espdl/model${idx}_${seed}.espdl"
     dest="${PROGRAM_PATH}/model.espdl"
     echo "Copying $espmodelpath -> $dest"
     rm -f "$dest"
@@ -44,4 +44,4 @@ for f in /mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/models/espdl/model$
     python3 convert_to_csv.py "${PROJECT_DIR}/output.json" --output "/home/nherrmann/memorygenerator/results/memory_results.csv" --idx ${idx} --seed ${seed} --dataset "imagenet"
 done
 
-rm -rf "$TMPDIR/how_to_run_model${2}"
+rm -rf "$TMPDIR/how_to_run_model${1}"

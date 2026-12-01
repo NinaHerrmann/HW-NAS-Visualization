@@ -22,7 +22,7 @@ def process_seed(idx, seed, state_dict, netconfig, loaders, args, writer):
     if not todo:
         return
     name = f"model{idx}_{seed}"
-    path = lambda sub, ext: f"{args.modelpath}/{sub}/{name}{ext}"
+    path = lambda sub, ext: f"{args.modelpath}/{args.dataset}/{sub}/{name}{ext}"
 
     network = get_cell_based_tiny_net(netconfig)
     network.load_state_dict(state_dict)
@@ -72,9 +72,9 @@ def main():
     if args.threads > 0:
         torch.set_num_threads(args.threads)
     for sub in ("onnx", "espdl", "autoquant"):
-        os.makedirs(f"{args.modelpath}/{sub}", exist_ok=True)
+        os.makedirs(f"{args.modelpath}/{args.dataset}/{sub}", exist_ok=True)
 
-    writer = ResultWriter(args.resultpath)
+    writer = ResultWriter(args.resultpath, f'{args.dataset}_results.csv')
     hw_api = HWAPI(args.hwapi, search_space="nasbench201")
     loaders = build_loaders(args)
 
