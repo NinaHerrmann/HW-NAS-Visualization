@@ -6,7 +6,7 @@ from pathlib import Path
 class ResultWriter:
     HEADER = ["idx", "seed", "dataset", "method", "eval_acc", "test_acc", "time_s", "info"]
 
-    def __init__(self, folder, filename="result.csv"):
+    def __init__(self, folder, filename="results.csv"):
         Path(folder).mkdir(parents=True, exist_ok=True)
         self.path = Path(folder) / filename
         self.done = set()

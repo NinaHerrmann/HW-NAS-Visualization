@@ -19,6 +19,7 @@ from weights import load_state_dicts
 
 def process_seed(idx, seed, state_dict, netconfig, loaders, args, writer):
     todo = [m for m in args.methods if not writer.is_done(idx, seed, m)]
+    print(f"TODO {todo}")
     if not todo:
         return
     name = f"model{idx}_{seed}"
@@ -66,6 +67,14 @@ def process_seed(idx, seed, state_dict, netconfig, loaders, args, writer):
                                            loaders, TARGET, path("autoquant", ""))
         log("autoquant", t0, eval_acc, test_acc)
 
+#so = ort.SessionOptions()
+#so.intra_op_num_threads = 1
+#so.inter_op_num_threads = 1
+#sess = ort.InferenceSession(model_path, so)
+
+# PyTorch
+torch.set_num_threads(1)
+torch.set_num_interop_threads(1)
 
 def main():
     args = parse_args()

@@ -13,6 +13,7 @@ def parse_args():
     parser.add_argument("--idx", type=int, help="Architecture index")
     parser.add_argument("--seed", type=int, help="Seed")
     parser.add_argument("--dataset", help="Dataset", default="cifar10")
+    parser.add_argument("--variant", help="Quantization Method", default="unknown")
     return parser.parse_args()
 
 
@@ -38,8 +39,9 @@ def main():
     df["idx"] = args.idx
     df["seed"] = args.seed
     df["dataset"] = args.dataset
+    df["variant"] = args.variant
 
-    df = df[["idx", "seed", "dataset", "memory_type", "section",
+    df = df[["idx", "seed", "dataset", "variant", "memory_type", "section",
              "used_bytes", "used_pct", "remain_bytes", "total_bytes"]]
 
     exists = os.path.exists(args.output)

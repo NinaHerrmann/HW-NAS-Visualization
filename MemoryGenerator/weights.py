@@ -8,6 +8,8 @@ import torch
 def load_state_dicts(weightpath, idx, dataset):
     """Return {seed: state_dict}. Prefers extracted .pth, falls back to .pickle.pbz2."""
     pth = Path(weightpath) / f"{idx:06d}.pth"
+    if dataset == 'cifar10':
+        dataset = 'cifar10-valid'
     if pth.exists():
         per_seed = torch.load(pth, map_location="cpu")["weights"].get(dataset, {})
         return {s: {k: v.float() if torch.is_tensor(v) and v.is_floating_point() else v

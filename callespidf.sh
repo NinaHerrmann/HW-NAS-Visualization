@@ -8,40 +8,35 @@ PROJECT_DIR="$TMPDIR/how_to_run_model${1}"
 mkdir -p ${PROJECT_DIR}
 PROGRAM_PATH="$TMPDIR/how_to_run_model${1}/main/models/s3"
 
-if [ ! -d "$PROJECT_DIR" ]; then
-    # idf.py create-project-from-example "$EXAMPLE" ${PROJECT_DIR}
-    cp -r /home/nherrmann/tmp/how_to_run_model ${PROJECT_DIR}
-fi
+cp -r /home/go43gey/tmp/how_to_run_model/* ${PROJECT_DIR}
 
 
-for f in /mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/models/espdl/model${1}_*.espdl; do
+for variant in mixed int8; do
+for f in /mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/models/espdl/model${1}_*_${variant}.espdl; do
     [ -e "$f" ] || continue
-    #echo "File: $f"
-    # capture the two numeric parts (model index and the trailing number)
-    if [[ $f =~ model([0-9]+)_([0-9]+)\.espdl$ ]]; then
+
+    re="model([0-9]+)_([0-9]+)_${variant}\.espdl$"
+    if [[ $f =~ $re ]]; then
         idx="${BASH_REMATCH[1]}"
-        seed="${BASH_REMATCH[2]}"  # the number after the underscore
-        #echo "First number (idx): $idx"
-        #echo "Second number (seed): $seed"
+        seed="${BASH_REMATCH[2]}"
     else
         echo "No numeric suffix found in $f"
+        continue   # otherwise idx/seed keep the values from the previous file
     fi
     echo "Processing: ${2}/espdl/model${idx}_${seed}.espdl"
 
     espmodelpath="${2}/espdl/model${idx}_${seed}.espdl"
     dest="${PROGRAM_PATH}/model.espdl"
-    #echo "Copying $espmodelpath -> $dest"
-    rm -f "$dest"
     cp -f "$espmodelpath" "$dest"
-    # shellcheck disable=SC2164
-    cd $PROJECT_DIR
+
+    cd "$PROJECT_DIR"
     idf.py clean
-    #rm -rf build
     idf.py set-target esp32s3
-    idf.py build || { echo "$idx $seed \n " > failed.txt; exit 1; }
-    /home/nherrmann/.espressif/tools/python/v6.1/venv/bin/python "/home/nherrmann/.espressif/tools/python/v6.1/esp-idf/tools/idf_size.py" "./build/model_in_flash_rodata.map" --format "json" > output.json
+    idf.py build -j 1 || { echo "$idx $seed $variant" >> failed.txt; exit 1; }
+    /home/go43gey/.espressif/tools/python/v6.1/venv/bin/python "/home/go43gey/.espressif/v6.1/esp-idf/tools/idf_size.py" "./build/model_in_flash_rodata.map" --format "csv" > output.csv
     cd ~/MemoryGenerator
-    python3 convert_to_csv.py "${PROJECT_DIR}/output.json" --output "/home/nherrmann/memorygenerator/results/memory_results.csv" --idx ${idx} --seed ${seed} --dataset "imagenet"
+    python3 convert_to_csv.py "${PROJECT_DIR}/output.csv" --output "/home/go43gey/memorygenerator/results/memory_results.csv" --idx "${idx}" --seed "${seed}" --dataset "imagenet" --variant "${variant}"
+done
 done
 
 rm -rf "$TMPDIR/how_to_run_model${1}"

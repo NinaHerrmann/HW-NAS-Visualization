@@ -3,7 +3,7 @@ import argparse
 import csv
 TARGET = "esp32s3"
 DATA_ROOTS = {"cifar10": "cifar10", "ImageNet16-120": "ImageNet16"}
-METHODS = ("fp32", "int8", "mixed", "autoquant")
+METHODS = ("fp32", "int8", "mixed") #autoquant
 
 
 def parse_args():
