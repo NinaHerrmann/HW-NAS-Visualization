@@ -1,3 +1,4 @@
+idx;seed;dataset;quant_type;size
 12484;888;cifar10;int8;419648
 12670;888;cifar10;mixed;163536
 3193;777;cifar10;int8;462432
