@@ -1,4 +1,4 @@
-idx,seed,dataset,method,eval_acc,test_acc,time_s,info
+idx,seed,dataset,quant_type,eval_acc,test_acc,time_s,info
 0,999,ImageNet16-120,fp32,28.60,28.02,1.0,
 0,999,ImageNet16-120,int8,2.70,2.68,11.6,
 0,999,ImageNet16-120,mixed,2.90,2.53,14.2,/stem/stem.0/Conv;/cells.0/layers.1/op/op.1/Conv;/cells.1/layers.3/op/op.1/Conv

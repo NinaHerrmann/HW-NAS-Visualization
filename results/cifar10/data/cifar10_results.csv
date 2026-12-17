@@ -1,4 +1,4 @@
-idx,seed,dataset,method,eval_acc,test_acc,time_s,info
+idx,seed,dataset,quant_type,eval_acc,test_acc,time_s,info
 3,999,cifar10,fp32,88.90,84.11,1.0,
 3,999,cifar10,int8,88.20,83.71,6.2,
 3,999,cifar10,mixed,88.50,83.81,9.3,/stem/stem.0/Conv;/cells.5/conv_b/op/op.1/Conv;/cells.5/conv_a/op/op.1/Conv
