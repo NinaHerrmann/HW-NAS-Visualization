@@ -2,7 +2,7 @@
 import os
 import time
 import traceback
-
+import pandas as pd
 import torch
 from hw_nas_bench_api import HWNASBenchAPI as HWAPI
 from xautodl.models import get_cell_based_tiny_net
@@ -24,7 +24,8 @@ def process_seed(idx, seed, state_dict, netconfig, loaders, args, writer):
         return
     name = f"model{idx}_{seed}"
     path = lambda sub, ext: f"{args.modelpath}/{args.dataset}/{sub}/{name}{ext}"
-
+    if os.path.isfile(f"{args.modelpath}/{args.dataset}/{name}_int8.espdl"):
+        return
     network = get_cell_based_tiny_net(netconfig)
     network.load_state_dict(state_dict)
     network.eval()
@@ -94,19 +95,25 @@ def main():
     writer = ResultWriter(args.resultpath, f'{args.dataset}_results.csv')
     hw_api = HWAPI(args.hwapi, search_space="nasbench201")
     loaders = build_loaders(args)
-
+    SEEDS = [777, 888, 999]
+    missing = []
+    error = []
     for idx in args.indices:
         state_dicts = load_state_dicts(args.weightpath, idx, args.dataset)
         if not state_dicts:
             print(f"[skip] no weights for {idx}")
+            missing.append(idx)
             continue
         netconfig = hw_api.get_net_config(idx, args.dataset)
+        missing += [(idx, s) for s in SEEDS if s not in state_dicts]
         for seed, sd in state_dicts.items():
             try:
                 process_seed(idx, seed, sd, netconfig, loaders, args, writer)
             except Exception:
+                error.append((idx, seed))
                 print(f"[ERROR] idx={idx} seed={seed}\n{traceback.format_exc()}")
-
+    pd.DataFrame(missing, columns=["idx", "seed"]).to_csv("noweights.csv", mode="a", header=not os.path.exists("noweights.csv"), index=False)
+    pd.DataFrame(error, columns=["idx", "seed"]).to_csv("errorinprocessing.csv", mode="a", header=not os.path.exists("errorinprocessing.csv"), index=False)
 
 if __name__ == "__main__":
     main()
