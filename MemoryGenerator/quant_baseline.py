@@ -1,6 +1,7 @@
 """
 Baselines:
   int8  : plain 8-bit ESP-DL quantization
+  int16  : plain 16-bit ESP-DL quantization
   mixed : 8-bit, but the top-k layers with the highest quantization error run in 16 bit
 
 Procedure for 'mixed':

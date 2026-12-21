@@ -37,7 +37,7 @@ def process_seed(idx, seed, state_dict, netconfig, loaders, args, writer):
         t0 = time.time()
         log("fp32", t0, top1(network, loaders.search), top1(network, loaders.test))
 
-    if not ({"int8", "mixed", "autoquant"} & set(todo)):
+    if not ({"int8", "int16", "mixed", "autoquant"} & set(todo)):
         return
     onnx_file = path("onnx", ".onnx")
     export_onnx(network, onnx_file, loaders.input_shape)
