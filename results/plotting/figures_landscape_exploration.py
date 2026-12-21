@@ -1,9 +1,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.ticker as ticker
-from matplotlib.patches import Patch
 import matplotlib as mpl
-import matplotlib.colors as mcolors
 from matplotlib.colors import BoundaryNorm
 import numpy as np
 import os
