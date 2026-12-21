@@ -18,7 +18,7 @@ from data import collate_x_only
 PROMOTABLE_OPS = {"Conv", "Gemm", "MatMul"}
 
 
-def _quantize(onnx_file, espdl_file, loaders, target, setting, export=True):
+def _quantize(onnx_file, espdl_file, loaders, target, setting, export=True, bits=8):
     return espdl_quantize_onnx(
         onnx_import_file=onnx_file,
         espdl_export_file=espdl_file,
@@ -26,7 +26,7 @@ def _quantize(onnx_file, espdl_file, loaders, target, setting, export=True):
         calib_steps=len(loaders.calib),
         input_shape=loaders.input_shape,
         target=target,
-        num_of_bits=8,
+        num_of_bits=bits,
         collate_fn=collate_x_only,
         setting=setting,
         device="cpu",
@@ -55,6 +55,10 @@ def layer_errors(graph, loaders, steps=4):
 def run_int8(onnx_file, espdl_file, loaders, target, export=True):
     setting = QuantizationSettingFactory.espdl_setting()
     return _quantize(onnx_file, espdl_file, loaders, target, setting, export)
+
+def run_int16(onnx_file, espdl_file, loaders, target, export=True):
+    setting = QuantizationSettingFactory.espdl_setting()
+    return _quantize(onnx_file, espdl_file, loaders, target, setting, export, bits=16)
 
 
 def run_mixed(onnx_file, espdl_file, loaders, target, int8_graph, topk):

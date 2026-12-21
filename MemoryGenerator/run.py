@@ -12,7 +12,7 @@ from data import build_loaders
 from evaluation import graph_top1, top1
 from export import export_onnx
 from quant_autoquant import run_autoquant
-from quant_baseline import run_int8, run_mixed
+from quant_baseline import run_int8, run_mixed, run_int16
 from results import ResultWriter
 from weights import load_state_dicts
 
@@ -51,6 +51,14 @@ def process_seed(idx, seed, state_dict, netconfig, loaders, args, writer):
         if "int8" in todo:
             log("int8", t0, graph_top1(int8_graph, loaders.search),
                 graph_top1(int8_graph, loaders.test))
+
+    if "int16" in todo:
+        t0 = time.time()
+        int16_graph = run_int16(onnx_file, path("espdl", "_int16.espdl"), loaders, TARGET,
+                              export="int16" in todo)
+        log("int16", t0, graph_top1(int16_graph, loaders.search),
+            graph_top1(int16_graph, loaders.test))
+
 
     # ---- int8 + int16 for the worst layers
     if "mixed" in todo:
