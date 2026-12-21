@@ -17,7 +17,7 @@ weight_path=/mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/weights/NATS-tss
 data_path="/mnt/dss_lsc_europe/NinaExperiments/MemoryGenerator/data"
 cd ~/MemoryGenerator/MemoryGenerator || exit
 # Ensure output directory exists
-python3 run.py --file "${chunk_file}" --modelpath "${model_dir}" --resultpath "${result_dir}" --weightpath "${weight_path}" --datapath "${data_path}" --calib-bs 128 --eval-bs 256 --dataset cifar10
+python3 run.py --file "${chunk_file}" --modelpath "${model_dir}" --resultpath "${result_dir}" --weightpath "${weight_path}" --datapath "${data_path}" --calib-bs 128 --eval-bs 256 --dataset cifar10 --methods int16
 
 cd ..
 exit
