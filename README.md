@@ -1,6 +1,6 @@
 ## How to use - Generate Memory Numbers yourself
 
-1. Download the pth file for NAS 201 (Tested AI-Slop:)
+1. Download the pth file for NAS 201
    - Open https://developers.google.com/oauthplayground
    - Click the gear icon (top right) → make sure nothing unusual is set, then close it.
    - In Step 1, scroll to Drive API v3 and select only https://www.googleapis.com/auth/drive.readonly. Don't use drive.file, which only covers files created by the app.
@@ -40,4 +40,4 @@ curl -s -G -H "Authorization: Bearer $TOKEN" \
 seq 0 15624 | shuf | split -n r/32 -d -a 2 - chunk_
 ```
 5. Unfortunatly, esp-ppq is merely python 3.10-3.12 - I downgraded to python 3.11 but this is not really a sustainable solution 
-6. all .sh files are not generic! - adapt to your needs! (e.g. python version as mentioned above, paths and other things.)
+6. All .sh files need to be adapted to have the right path for weights, datasets and other. Dependent on your server you might want to have executables in fast memory spaces, while the weights and models most likely need memory spaces that are bigger. 
