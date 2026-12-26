@@ -24,14 +24,13 @@ for variant in mixed int8; do
             echo "No numeric suffix found in $f"
             continue   # otherwise idx/seed keep the values from the previous file
         fi
-        echo "Processing: ${2}/espdl/model${idx}_${seed}.espdl"
-
-        espmodelpath="${2}/espdl/model${idx}_${seed}.espdl"
+        espmodelpath="$f"
+        echo "Processing: ${espmodelpath}"
         echo "espdl model path ${espmodelpath}"
 	
 	dest="${PROGRAM_PATH}/model.espdl"
         echo "dest: ${dest}"
-	cp -f "$espmodelpath" "$dest"
+	cp -f "$espmodelpath" "$dest" || { echo "$idx $seed $variant" >> failed.txt; exit 1; }
 
         cd "$PROJECT_DIR"
         idf.py clean
